@@ -1,5 +1,8 @@
 """ISO circumplex of the PAQ ratings of the seven participants (individual ratings and means).
 
+The shaded areas are kernel density estimates per soundscape (darker: the densest 50 %,
+lighter: the densest 75 %). With seven ratings each, they are only indicative.
+
 Input: data/paq_ratings_20261124_155813.csv (web-tool export, first rating only) and the
 participant mapping in data/consolidated_data_v5.csv. Output: results/figures/paq_iso_circumplex_v9.png
 """
@@ -8,8 +11,10 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import pandas as pd
+import seaborn as sns
 from matplotlib.patches import Circle
 from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'data'
@@ -37,6 +42,20 @@ for lab, (x, y) in {'Pleasant': (1.12, 0), 'Annoying': (-1.12, 0), 'Eventful': (
                     'Uneventful': (0, -1.18)}.items():
     ax.text(x, y, lab, ha='center', va='center', fontsize=9, color='gray')
 
+# quadrant names on the diagonals of the circumplex
+for lab, (x, y) in {'Vibrant': (0.82, 0.82), 'Chaotic': (-0.82, 0.82), 'Monotonous': (-0.82, -0.82),
+                    'Calm': (0.82, -0.82)}.items():
+    ax.text(x, y, lab, ha='center', va='center', fontsize=9, color='gray', style='italic')
+
+# density overlay: levels are the share of probability mass left outside the contour
+for sid in (1, 2, 3):
+    d = df[df['soundscape_id'] == sid]
+    kde = dict(x=d['iso_pleasant'], y=d['iso_eventful'], color=COL[sid], bw_adjust=1.0, ax=ax, zorder=1)
+    for lower in (0.25, 0.5):
+        sns.kdeplot(**kde, fill=True, levels=[lower, 1], alpha=0.18)
+    sns.kdeplot(**kde, levels=[0.5], linewidths=1.5)
+ax.set_xlabel('ISOPleasantness'); ax.set_ylabel('ISOEventfulness')
+
 for sid in (1, 2, 3):
     d = df[df['soundscape_id'] == sid]
     ax.scatter(d['iso_pleasant'], d['iso_eventful'], c=COL[sid], s=70, alpha=0.55, edgecolors='none', zorder=2)
@@ -53,7 +72,8 @@ for sid in (1, 2, 3):
 handles = [Line2D([], [], marker='o', linestyle='', color=COL[s], alpha=0.6, markersize=8,
                   label='%s, individual ratings' % NAME[s]) for s in (1, 2, 3)]
 handles += [Line2D([], [], marker='o', linestyle='', markerfacecolor='lightgray', markeredgecolor='black',
-                   markersize=11, label='Mean per soundscape')]
+                   markersize=11, label='Mean per soundscape'),
+            Patch(facecolor='gray', alpha=0.35, edgecolor='dimgray', label='Density (50 % and 75 %)')]
 ax.legend(handles=handles, loc='lower left', fontsize=8, framealpha=0.95)
 plt.tight_layout()
 plt.savefig(FIGURES / 'paq_iso_circumplex_v9.png', dpi=300, bbox_inches='tight')
