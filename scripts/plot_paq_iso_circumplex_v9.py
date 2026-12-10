@@ -76,5 +76,5 @@ handles += [Line2D([], [], marker='o', linestyle='', markerfacecolor='lightgray'
             Patch(facecolor='gray', alpha=0.35, edgecolor='dimgray', label='Density (50 % and 75 %)')]
 ax.legend(handles=handles, loc='lower left', fontsize=8, framealpha=0.95)
 plt.tight_layout()
-plt.savefig(FIGURES / 'paq_iso_circumplex_v9.png', dpi=300, bbox_inches='tight')
+plt.savefig(FIGURES / 'paq_iso_circumplex_v9.png', dpi=600, bbox_inches='tight')
 print('Saved: paq_iso_circumplex_v9.png')
