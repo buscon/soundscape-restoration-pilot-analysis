@@ -1,24 +1,31 @@
-# Soundscape Survey Analysis
+# Soundscape restoration pilot: questionnaire analysis
 
-Processes a Limesurvey CSV export of PRSS-SF and ROS ratings, computes per-participant subscale scores, generates violin plots, and prints a Mean(SD) summary table.
+Analysis code and results for the questionnaire part of the pilot study "Qualitative Insights into the Restorative Perception of Natural and Urban Soundscapes" (N = 7). Seven participants listened to three first-order ambisonic recordings (S1 natural, S2 mixed, S3 urban) and rated each with the PRSS short form (5 items), the ROS (6 items) and the PAQ attributes of ISO/TS 12913-2. Totals are item means; subscales follow the paper. The interview transcripts and demographic data are not part of this repository for reasons of participant privacy.
 
-## Requirements
+## Data
+
+| File | Content |
+|---|---|
+| `results-survey811155.csv` | LimeSurvey export, P1-P4 (June 2026) |
+| `paq_ratings_20261124_155813.csv` | PAQ web tool export, P5-P7 and PAQ ratings (November 2026); study sessions only |
+| `consolidated_data_v5.csv` | Participant mapping and scores for the web-tool data |
+| `data_dictionary.md` | Columns and participant mapping |
+
+The web tool that collected the November data is at https://github.com/CHBamberg/PAQ/.
+
+## Scripts (run in this order, from the repository folder)
 
 ```bash
 pip install -r requirements.txt
+python consolidate_data_v8_combined.py    # -> prss_ros_combined_v8.csv, summary_statistics_v8.csv/.tex
+python plot_violins_v8_combined.py        # -> prss_violin_v8.png, ros_violin_v8.png, paq_violin_v8.png
+python plot_paq_iso_circumplex_v9.py      # -> paq_iso_circumplex_v9.png
 ```
 
-## Usage
+## Results included
 
-Place `results-survey811155.csv` in the script's directory, then:
+`prss_ros_combined_v8.csv` (subscale and total scores per participant and soundscape), `summary_statistics_v8.csv` and `.tex` (means and SDs, as in the paper's tables), the violin plots and the ISO circumplex plot.
 
-```bash
-python survey_analsysis_with_plot.py
-```
+## Licence
 
-## What it does
-
-- Converts Limesurvey's text responses (`-3 strongly disagree` … `3 strongly agree`) to numeric scores.
-- Maps the 5 PRSS-SF items and 6 ROS items to their subscales (ROS follows Korpela et al., 2008: Attention Restoration = 1 item, Clearing One's Thoughts = 2 items, Relaxation and Calmness = 3 items).
-- Averages multi-item subscales per participant per audiofile *before* aggregating across participants, so item-level variance doesn't inflate the reported SD.
-- Outputs `prss_subscale_violin.png`, `ros_subscale_violin.png`, `subscale_summary.csv`, plus a console table and LaTeX-ready table rows (Mean, SD with `ddof=1`, N).
+See `LICENSE`.

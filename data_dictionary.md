@@ -1,171 +1,80 @@
-# Data Dictionary: Consolidated Soundscape Restoration Study Data
+# Data dictionary
 
-## Overview
+Data of the pilot study on soundscape restoration (N = 7, three soundscapes). Demographic data, session metadata and test sessions are not part of the published files.
 
-This file describes the data structure for the CHR27 pilot study on soundscape restoration, combining:
-- **PRSS-SF** (Perceived Restorativeness Soundscape Scale - Short Form) ratings from LimeSurvey
-- **ROS** (Restorative Outcomes Scale) ratings from LimeSurvey
-- **PAQ** (Perceptual Analysis of Soundscape Quality) ratings from SoundAQ Net
-- **Demographics** and session metadata from SoundAQ Net
+Soundscapes: 1 = natural (S1), 2 = mixed (S2), 3 = urban (S3).
 
-**Current dataset:** `prss_ros_combined_v8.csv` (21 records = 7 participants × 3 soundscapes)
+## Files
 
-**Data sources:**
-- June 2026: LimeSurvey (P1-P4, Response IDs 1,2,4,5)
-- November 2026: PAQ web tool (P1-P7, with P5-P7 as new participants)
+| File | Rows | Content |
+|---|---|---|
+| `results-survey811155.csv` | 4 | LimeSurvey export, June 2026: PRSS-SF and ROS ratings of P1-P4, one row per participant |
+| `paq_ratings_20261124_155813.csv` | 21 | PAQ web tool export, November 2026: one row per participant and soundscape |
+| `consolidated_data_v5.csv` | 21 | Web tool data with participant numbers; PRSS-SF and ROS scores on the -3 to +3 scale |
+| `prss_ros_combined_v8.csv` | 21 | Output: the PRSS-SF and ROS scores used in the analysis |
 
----
+## Participants
 
-## Column Descriptions
+PRSS-SF and ROS scores of P1-P4 come from LimeSurvey (June), those of P5-P7 from the web tool (November). All PAQ ratings come from the web tool.
 
-### Participant Identifiers
+| Participant | LimeSurvey Response ID | `external_id_mapped` | `group` | PRSS-SF / ROS used from | PAQ |
+|---|---|---|---|---|---|
+| P1 | 1 | 01 | Pilot_paqOnly | June | November |
+| P2 | 2 | 02 | Pilot | June | November |
+| P3 | 4 | 03 | Pilot_paqOnly | June | November |
+| P4 | 5 | 04 | Pilot_paqOnly | June | November |
+| P5 | - | 05 | Pilot | November | November |
+| P6 | - | 06 | Pilot | November | November |
+| P7 | - | 03b | Pilot | November | November |
 
-| Column | Type | Description |
-|--------|------|-------------|
-| `participant_num` | Integer (1-7) | Sequential participant number |
-| `source` | String | Data source: "june_limesurvey" or "november_webtool" |
-| `soundscape_id` | Integer (1-3) | Soundscape identifier (1=Natural, 2=Mixed, 3=Urban) |
+`Pilot_paqOnly` sessions collected PAQ ratings only. P2 was assigned to `Pilot` by mistake, so the web tool also holds PRSS-SF and ROS ratings for P2; the analysis uses the June ratings.
 
-### LimeSurvey Response ID Mapping (June 2026)
+## Identifiers
 
-| Response ID | Participant | Notes |
-|-------------|-------------|-------|
-| 1 | P1 | First response (2026-06-02) |
-| 2 | P2 | Second response (2026-06-03) |
-| 4 | P3 | Fourth response (2026-06-25); no Response 3 |
-| 5 | P4 | Fifth response (2026-06-26) |
+| Column | Description |
+|---|---|
+| `participant_num` | Participant number, 1-7 |
+| `participant_id` | Random ID assigned by the web tool |
+| `external_id_mapped` | Study code, see the table above |
+| `group` | Session type, see above |
+| `source` | `june_limesurvey` or `november_webtool` |
+| `soundscape_id` | 1, 2 or 3 |
+| `filename`, `clip_id` | Audio file played |
+| `order_index` | Position of the soundscape in the session |
+| `is_repeat` | 0 for a first rating |
 
-**Note:** LimeSurvey does not store external_id. Response IDs reflect submission order.
+## PAQ ratings
 
-### PAQ Web Tool Participant Mapping (November 2026)
+`pleasant`, `vibrant`, `eventful`, `chaotic`, `annoying`, `monotonous`, `uneventful`, `calm`: ratings from 1 to 5 (ISO/TS 12913-2). `iso_pleasant`, `iso_eventful`: ISO 12913 coordinates, -1 to +1.
 
-| external_id | Participant | Group | Started |
-|-------------|-------------|-------|---------|
-| 01 | P1 | Pilot_paqOnly | 2026-11-10/16 |
-| 02 | P2 | Pilot | 2026-11-11 |
-| 03 | P3 | Pilot_paqOnly | 2026-11-13 |
-| 04 | P4 | Pilot_paqOnly | 2026-11-13 |
-| 05 | P5 | Pilot | 2026-11-10 |
-| 06 | P6 | Pilot | 2026-11-16 |
-| 03 (second) | P7 | Pilot | 2026-11-18 |
+## PRSS-SF and ROS
 
----
+`prss1`-`prss5` and `ros1`-`ros6` are the items. The web tool records them from 1 to 7, and the scores in `paq_ratings_20261124_155813.csv` use that scale. LimeSurvey, `consolidated_data_v5.csv` and `prss_ros_combined_v8.csv` use -3 (strongly disagree) to +3 (strongly agree), which is the web tool value minus 4.
 
-### PAQ Ratings (8 perceptual dimensions)
+| Item | Wording |
+|---|---|
+| `prss1` | The sounds in this recording have fascinating qualities. |
+| `prss2` | The sounds in this recording give me a good break from my day-to-day routine. |
+| `prss3` | The sounds in this recording seem to fit together quite well. |
+| `prss4` | The sounds in this recording suggest there is much to explore and discover. |
+| `prss5` | The sounds in this recording relate to activities I like to do. |
+| `ros1` | I feel relaxed. |
+| `ros2` | My attention is restored. |
+| `ros3` | I feel less stressed. |
+| `ros4` | I feel mentally refreshed. |
+| `ros5` | My thoughts are clearer. |
+| `ros6` | I feel a sense of peace. |
 
-All PAQ ratings are on a 5-point scale (1-5).
+| Score | Items (mean) |
+|---|---|
+| `prss_fascination` | `prss1` |
+| `prss_being_away` | `prss2` |
+| `prss_compatibility` | `prss3`, `prss5` |
+| `prss_extent` | `prss4` |
+| `prss_total` | all five PRSS-SF items (Uebel et al., 2021) |
+| `ros_relaxation_calmness` | `ros1`, `ros3`, `ros6` |
+| `ros_attention_restoration` | `ros2` |
+| `ros_clearing_thoughts` | `ros4`, `ros5` |
+| `ros_total` | all six ROS items (Uebel et al., 2021) |
 
-| Column | Type | Description |
-|--------|------|-------------|
-| `pleasant` | Float | Pleasantness rating |
-| `vibrant` | Float | Vibrancy rating |
-| `eventful` | Float | Eventfulness rating |
-| `chaotic` | Float | Chaoticness rating |
-| `annoying` | Float | Annoyance rating |
-| `monotonous` | Float | Monotony rating |
-| `uneventful` | Float | Uneventfulness rating |
-| `calm` | Float | Calmness rating |
-| `iso_pleasant` | Float | ISO-standardized pleasantness coordinate |
-| `iso_eventful` | Float | ISO-standardized eventfulness coordinate |
-
----
-
-### PRSS-SF Subscales
-
-PRSS-SF items use a 7-point Likert scale converted to numeric values (-3 to +3):
-- -3 = Strongly Disagree
-- -2 = Disagree  
-- -1 = Somewhat Disagree
-- 0 = Neutral
-- +1 = Somewhat Agree
-- +2 = Agree
-- +3 = Strongly Agree
-
-| Column | Type | Description | Items |
-|--------|------|-------------|-------|
-| `prss_fascination` | Float (-3 to +3) | Fascination subscale | 1 item: "The sounds in this recording have fascinating qualities" |
-| `prss_being_away` | Float (-3 to +3) | Being Away subscale | 1 item: "The sounds in this recording give me a good break from my day-to-day routine" |
-| `prss_compatibility` | Float (-3 to +3) | Compatibility subscale | 2 items (averaged): "fit together quite well" + "relate to activities I like to do" |
-| `prss_extent` | Float (-3 to +3) | Extent subscale | 1 item: "The sounds in this recording suggest there is much to explore and discover" |
-| `prss_total` | Float (-3 to +3) | PRSS total score | Mean of the 5 items (as in Uebel et al., 2021) |
-
----
-
-### ROS Subscales
-
-ROS items use the same 7-point Likert scale (-3 to +3).
-
-| Column | Type | Description | Items |
-|--------|------|-------------|-------|
-| `ros_relaxation_calmness` | Float (-3 to +3) | Relaxation/Calmness subscale | 3 items (averaged): "I feel relaxed", "I feel less stressed", + 1 more |
-| `ros_attention_restoration` | Float (-3 to +3) | Attention Restoration subscale | 1 item: "My attention is restored" |
-| `ros_clearing_thoughts` | Float (-3 to +3) | Clearing Thoughts subscale | 2 items (averaged) |
-| `ros_total` | Float (-3 to +3) | ROS total score | Mean of the 6 items (as in Uebel et al., 2021) |
-
----
-
-### Demographics
-
-| Column | Type | Description |
-|--------|------|-------------|
-| `age_group` | String | Age range (e.g., "18-24", "25-34", "35-44", "45-54") |
-| `gender` | String | Self-reported gender |
-| `listening_device` | String | Device used for listening ("headphones" or "speakers") |
-| `listening_environment` | String | Environment during listening ("quiet" or "some_noise") |
-| `residence` | String | Type of residence ("city", "town", or "rural") |
-| `sound_expertise` | String | Level of sound/audio expertise ("none", "hobby", or "professional") |
-| `headphones_model` | String | Specific headphone model used (if applicable) |
-| `group` | String | Experimental group assignment ("Pilot", "Pilot_paqOnly", etc.) |
-
----
-
-### Session Data
-
-| Column | Type | Description |
-|--------|------|-------------|
-| `listen_s` | Float | Listening duration in seconds |
-| `interview_s` | Float | Interview duration in seconds |
-| `rt_ms` | Float | Response time in milliseconds |
-
----
-
-## Participant Mapping
-
-| CHR27 Participant | external_id | Group | Has PRSS/ROS | Has PAQ |
-|-------------------|-------------|-------|--------------|---------|
-| 1 | 01 | Pilot_paqOnly | ✓ | ✓ |
-| 2 | 02 | Pilot | ✓ | ✓ |
-| 3 | 03 | Pilot_paqOnly | ✓ | ✓ |
-| 4 | 04 | Pilot_paqOnly | ✓ | ✓ |
-| 5 (new) | 05 | Pilot | ✗ | ✓ |
-
-**Note:** Participant 5 is a new participant who only completed PAQ ratings (no LimeSurvey PRSS/ROS data).
-
----
-
-## Data Quality Notes
-
-### Missing Data
-- **Participant 5**: No PRSS/ROS data (only completed PAQ)
-- **listen_s/interview_s**: Some values are 0.0 or empty for participants in Pilot_paqOnly group (different data collection protocol)
-- **rt_ms**: Some very high values (e.g., 473896 ms for Participant 4) may indicate technical issues or outliers
-
-### Data Transformations
-1. **Text-to-numeric conversion**: LimeSurvey text responses (e.g., "-2 disagree") converted to numeric values (-3 to +3)
-2. **Subscale averaging**: Multi-item subscales (PRSS Compatibility, ROS Relaxation, ROS Clearing) computed as mean of constituent items
-3. **Soundscape ID normalization**: Clip IDs from PAQ files mapped to consistent 01/02/03 format
-
-### Known Issues
-- Participant 2 was mistakenly assigned to 'Pilot' group instead of 'Pilot_paqOnly'
-- Some session timing data may be incomplete for Pilot_paqOnly group participants
-
----
-
-## File Information
-
-- **Generated:** 2026-11-16
-- **Source files:**
-  - `results-survey811155.csv` (LimeSurvey PRSS/ROS data)
-  - `paq_ratings_20261116_140223.csv` (SoundAQ Net PAQ ratings)
-  - `paq_participants_20261116_140241.csv` (SoundAQ Net participant metadata)
-- **Script:** `consolidate_data.py`
+The `prss_total` and `ros_total` columns in `consolidated_data_v5.csv` and `paq_ratings_20261124_155813.csv` are not used as they are: `consolidate_data_v8_combined.py` recomputes both totals as item means.
