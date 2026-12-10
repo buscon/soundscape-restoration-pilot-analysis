@@ -29,6 +29,7 @@ pip install -r requirements.txt
 python scripts/consolidate_data_v8_combined.py    # -> results/tables/
 python scripts/plot_violins_v8_combined.py        # -> results/figures/ (violin plots)
 python scripts/plot_paq_iso_circumplex_v9.py      # -> results/figures/ (ISO circumplex)
+python scripts/plot_prss_ros_points.py            # -> results/figures/ (Figure 1 of the paper, reads Table S1)
 ```
 
 ## Results included
@@ -37,6 +38,8 @@ python scripts/plot_paq_iso_circumplex_v9.py      # -> results/figures/ (ISO cir
 |---|---|
 | `results/tables/prss_ros_combined_v8.csv` | Subscale and total scores per participant and soundscape |
 | `results/tables/summary_statistics_v8.csv`, `.tex` | Means and SDs, as in the paper's tables |
+| `results/tables/Table_S1_questionnaire_results.csv` | Table S1 of the paper: PRSS-SF, ROS and PAQ ratings per participant and soundscape (no demographics) |
+| `results/figures/prss_ros_points.png` | Figure 1 of the paper: totals with individual participants (600 dpi) |
 | `results/figures/prss_violin_v8.png`, `ros_violin_v8.png`, `paq_violin_v8.png` | Violin plots |
 | `results/figures/paq_iso_circumplex_v9.png` | ISO circumplex plot |
 
