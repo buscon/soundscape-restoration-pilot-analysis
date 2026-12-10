@@ -12,6 +12,7 @@ FIXES:
 5. PRSS/ROS totals (not plotted here) = item means, as in Uebel et al. (2021)
 6. Plot titles show ACTUAL N (not "N=7" for PRSS/ROS!)
 """
+from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import pandas as pd
@@ -19,13 +20,17 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from matplotlib.patches import Patch
 
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / 'data'
+TABLES = ROOT / 'results' / 'tables'
+FIGURES = ROOT / 'results' / 'figures'
+
 # Load combined PRSS/ROS data (n=7)
-df_prss_ros = pd.read_csv('prss_ros_combined_v8.csv')
+df_prss_ros = pd.read_csv(TABLES / 'prss_ros_combined_v8.csv')
 df_prss_ros['soundscape_str'] = df_prss_ros['soundscape_id'].astype(str)
 
 # Load PAQ data (n=7) from consolidated v5
-import os
-df_paq = pd.read_csv('consolidated_data_v5.csv' if os.path.exists('consolidated_data_v5.csv') else 'archive/consolidated_data_v5.csv')
+df_paq = pd.read_csv(DATA / 'consolidated_data_v5.csv')
 df_paq['soundscape_str'] = df_paq['soundscape_id'].astype(str)
 
 # Colors
@@ -87,7 +92,7 @@ def make_violin_plot_prss_ros(subscales_dict, title, filename, ylim, ylabel, n_p
         ax.set_visible(False)
 
     plt.tight_layout()
-    plt.savefig(filename, dpi=300, bbox_inches='tight')
+    plt.savefig(FIGURES / filename, dpi=300, bbox_inches='tight')
     plt.close()
     print(f"Saved: {filename}")
 
@@ -133,7 +138,7 @@ def make_violin_plot_paq(subscales_dict, title, filename, ylim, ylabel):
         ax.set_visible(False)
 
     plt.tight_layout()
-    plt.savefig(filename, dpi=300, bbox_inches='tight')
+    plt.savefig(FIGURES / filename, dpi=300, bbox_inches='tight')
     plt.close()
     print(f"Saved: {filename}")
 

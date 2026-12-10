@@ -11,7 +11,7 @@ Soundscapes: 1 = natural (S1), 2 = mixed (S2), 3 = urban (S3).
 | `results-survey811155.csv` | 4 | LimeSurvey export, June 2026: PRSS-SF and ROS ratings of P1-P4, one row per participant |
 | `paq_ratings_20261124_155813.csv` | 21 | PAQ web tool export, November 2026: one row per participant and soundscape |
 | `consolidated_data_v5.csv` | 21 | Web tool data with participant numbers; PRSS-SF and ROS scores on the -3 to +3 scale |
-| `prss_ros_combined_v8.csv` | 21 | Output: the PRSS-SF and ROS scores used in the analysis |
+| `../results/tables/prss_ros_combined_v8.csv` | 21 | Output: the PRSS-SF and ROS scores used in the analysis |
 
 ## Participants
 
@@ -77,4 +77,4 @@ PRSS-SF and ROS scores of P1-P4 come from LimeSurvey (June), those of P5-P7 from
 | `ros_clearing_thoughts` | `ros4`, `ros5` |
 | `ros_total` | all six ROS items (Uebel et al., 2021) |
 
-The `prss_total` and `ros_total` columns in `consolidated_data_v5.csv` and `paq_ratings_20261124_155813.csv` are not used as they are: `consolidate_data_v8_combined.py` recomputes both totals as item means.
+The `prss_total` and `ros_total` columns in `consolidated_data_v5.csv` and `paq_ratings_20261124_155813.csv` are not used as they are: `scripts/consolidate_data_v8_combined.py` recomputes both totals as item means.

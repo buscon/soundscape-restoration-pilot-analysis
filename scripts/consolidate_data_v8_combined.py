@@ -17,10 +17,14 @@ FIXES in this version:
 
 VERIFIED: Independent recomputation by Opus (2026-11-25) confirmed all values match raw files.
 """
-import os
+import re
+from pathlib import Path
 import pandas as pd
 import numpy as np
-import re
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / 'data'
+TABLES = ROOT / 'results' / 'tables'
 
 print("="*80)
 print("CONSOLIDATING JUNE + NOVEMBER DATA")
@@ -31,7 +35,7 @@ print("="*80)
 # =============================================================================
 print("\n=== Part 1: Parsing June LimeSurvey Data ===")
 
-df_june = pd.read_csv('results-survey811155.csv')
+df_june = pd.read_csv(DATA / 'results-survey811155.csv')
 print(f"Loaded LimeSurvey: {len(df_june)} rows (participants)")
 print(f"Columns: {len(df_june.columns)} (should be 43: 7 header + 3×12)")
 
@@ -172,14 +176,14 @@ print(df_june_long.groupby('participant_num').size())
 # =============================================================================
 print("\n=== Part 2: Loading November PAQ Web Tool Data ===")
 
-V5_PATH = 'consolidated_data_v5.csv' if os.path.exists('consolidated_data_v5.csv') else 'archive/consolidated_data_v5.csv'
+V5_PATH = DATA / 'consolidated_data_v5.csv'
 df_nov = pd.read_csv(V5_PATH)
-print(f"Loaded November data: {len(df_nov)} rows ({V5_PATH})")
+print(f"Loaded November data: {len(df_nov)} rows ({V5_PATH.name})")
 
 # The totals in the v5 file are means of the subscales. Recompute them as the
 # mean of the 5 PRSS-SF items and the 6 ROS items from the raw web-tool export.
 # The web tool records 1-7; subtracting 4 gives the -3 to +3 scale of LimeSurvey.
-df_paq_raw = pd.read_csv('paq_ratings_20261124_155813.csv', encoding='utf-8-sig')
+df_paq_raw = pd.read_csv(DATA / 'paq_ratings_20261124_155813.csv', encoding='utf-8-sig')
 df_paq_raw = df_paq_raw[df_paq_raw['is_repeat'] == 0].copy()
 df_paq_raw['soundscape_id'] = df_paq_raw['filename'].str[:2].astype(int)
 df_paq_raw['prss_total_items'] = (df_paq_raw[[f'prss{i}' for i in range(1, 6)]] - 4).mean(axis=1)
@@ -271,7 +275,7 @@ print(f"Rows per participant:")
 print(df_combined.groupby('participant_num').size())
 
 # Save combined PRSS/ROS data
-df_combined.to_csv('prss_ros_combined_v8.csv', index=False)
+df_combined.to_csv(TABLES / 'prss_ros_combined_v8.csv', index=False)
 print(f"\nSaved: prss_ros_combined_v8.csv")
 
 # =============================================================================
@@ -307,7 +311,7 @@ for cat, cols in measures.items():
         rows.append(row)
 
 summary_v8 = pd.DataFrame(rows)
-summary_v8.to_csv('summary_statistics_v8.csv', index=False)
+summary_v8.to_csv(TABLES / 'summary_statistics_v8.csv', index=False)
 
 # LaTeX output
 tex_lines = []
@@ -332,7 +336,7 @@ for cat, cols in measures.items():
 tex_lines.append(r'\bottomrule')
 tex_lines.append(r'\end{tabular}')
 
-with open('summary_statistics_v8.tex', 'w') as f:
+with open(TABLES / 'summary_statistics_v8.tex', 'w') as f:
     f.write('\n'.join(tex_lines))
 
 print("\n=== SUMMARY STATISTICS v8 (COMBINED JUNE + NOVEMBER, N=7) ===")

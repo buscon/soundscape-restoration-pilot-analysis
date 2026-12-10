@@ -1,9 +1,9 @@
 """ISO circumplex of the PAQ ratings of the seven participants (individual ratings and means).
 
-Input: paq_ratings_20261124_155813.csv (web-tool export, first rating only) and the
-participant mapping in archive/consolidated_data_v5.csv. Output: paq_iso_circumplex_v9.png
+Input: data/paq_ratings_20261124_155813.csv (web-tool export, first rating only) and the
+participant mapping in data/consolidated_data_v5.csv. Output: results/figures/paq_iso_circumplex_v9.png
 """
-import os
+from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -11,8 +11,12 @@ import pandas as pd
 from matplotlib.patches import Circle
 from matplotlib.lines import Line2D
 
-V5 = 'consolidated_data_v5.csv' if os.path.exists('consolidated_data_v5.csv') else 'archive/consolidated_data_v5.csv'
-raw = pd.read_csv('paq_ratings_20261124_155813.csv', encoding='utf-8-sig')
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / 'data'
+FIGURES = ROOT / 'results' / 'figures'
+
+V5 = DATA / 'consolidated_data_v5.csv'
+raw = pd.read_csv(DATA / 'paq_ratings_20261124_155813.csv', encoding='utf-8-sig')
 raw = raw[raw['is_repeat'] == 0].copy()
 raw['soundscape_id'] = raw['filename'].str[:2].astype(int)
 mp = pd.read_csv(V5)[['participant_id', 'participant_num']].drop_duplicates()
@@ -52,5 +56,5 @@ handles += [Line2D([], [], marker='o', linestyle='', markerfacecolor='lightgray'
                    markersize=11, label='Mean per soundscape')]
 ax.legend(handles=handles, loc='lower left', fontsize=8, framealpha=0.95)
 plt.tight_layout()
-plt.savefig('paq_iso_circumplex_v9.png', dpi=300, bbox_inches='tight')
+plt.savefig(FIGURES / 'paq_iso_circumplex_v9.png', dpi=300, bbox_inches='tight')
 print('Saved: paq_iso_circumplex_v9.png')
